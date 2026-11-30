@@ -1,0 +1,9 @@
+period	covariate	birds	r_within_species	p_shuffled	slope_h_per_unit	slope_percent_of_species_mean_per_unit	species_with_negative_r	species	p_sign
+historical	insert_size	294	-0.00803554	0.90411	-2.07951e-06	-0.00923151	34	62	0.525773
+historical	coverage	294	-0.238676	0.00149985	-0.000104095	-1.07181	43	62	0.00315606
+historical	mapping_quality	294	0.0460615	0.570643	0.000156734	1.24893	21	62	0.0151341
+historical	year	294	0.0605974	0.333567	8.54474e-05	0.703155	19	46	0.301996
+modern	insert_size	294	-0.49661	9.999e-05	-6.56591e-06	-0.117367	52	62	5.71361e-08
+modern	coverage	294	-0.10282	0.187181	-7.62143e-06	-0.238131	29	62	0.703537
+modern	mapping_quality	294	-0.233162	0.0361964	-0.000324104	-4.67346	39	62	0.0558972
+modern	year	294	0.0391341	0.594341	5.86028e-05	0.835939	10	19	1

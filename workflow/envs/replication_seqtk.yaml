@@ -1,0 +1,6 @@
+# seqtk of their methods ("Seqtk v1.3-r117-dirty")
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - seqtk=1.3

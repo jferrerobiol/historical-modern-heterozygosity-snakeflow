@@ -1,0 +1,72 @@
+The ladder: heterozygosity of the birds after each step
+
+Depth after clipping (bases used: proper pairs, mapping and base quality of their ANGSD command)
+      sample     period   depth  equal_depth  fraction
+  KIZ_011183 historical  9.2186       4.6413  0.503477
+  KIZ_016872 historical  5.0432       4.6413  0.920317
+  KIZ_011182 historical  4.6413       4.6413  1.000000
+  KIZ_016871 historical  6.1268       4.6413  0.757553
+KIZ_GLGS2214     modern 14.9337       4.6413  0.310796
+KIZ_GLGS2363     modern 12.1392       4.6413  0.382344
+KIZ_GLGS1456     modern 15.2516       4.6413  0.304319
+KIZ_GLGS1457     modern 12.3326       4.6413  0.376347
+
+neutral_sites, every bird at its own depth
+                                              what  museum_mean  modern_mean  change_museum_to_modern_percent  museum_from_step_before_percent  modern_from_step_before_percent step_before
+                                    their pipeline      0.01239    0.0032076                          -74.112                                                                              
+                       + overlapping mates clipped    0.0061372    0.0030906                          -49.642                          -50.467                          -3.6477   published
+            + GATK likelihood in place of SAMtools    0.0091943    0.0031406                          -65.842                           49.813                           1.6191     clipped
+        check: ATLAS, no error model, no mapDamage    0.0096088    0.0031404                          -67.318                           4.5083                       -0.0072142        gatk
++ errors and damage modelled (ATLAS), no mapDamage    0.0031977    0.0031545                          -1.3508                          -65.221                          0.44206        gatk
+
+neutral_sites, every bird at the depth of the least covered one
+                                              what  museum_mean  modern_mean  change_museum_to_modern_percent  museum_from_step_before_percent  modern_from_step_before_percent            step_before
+                       + overlapping mates clipped    0.0074859    0.0027552                          -63.194                          -39.582                          -14.102 published (full depth)
++ errors and damage modelled (ATLAS), no mapDamage    0.0031576    0.0032663                           3.4441                          -65.657                           4.0035      gatk (full depth)
+
+as_published, every bird at its own depth
+                                              what  museum_mean  modern_mean  change_museum_to_modern_percent  museum_from_step_before_percent  modern_from_step_before_percent step_before
+                                    their pipeline     0.011473    0.0030659                          -73.277                                                                              
+                       + overlapping mates clipped      0.00603     0.002965                          -50.829                           -47.44                          -3.2886   published
+            + GATK likelihood in place of SAMtools    0.0089185     0.003049                          -65.812                           47.901                           2.8329     clipped
+        check: ATLAS, no error model, no mapDamage    0.0092663     0.003049                          -67.096                           3.9001                      -0.00036141        gatk
++ errors and damage modelled (ATLAS), no mapDamage    0.0029385    0.0030761                           4.6833                          -67.052                          0.88716        gatk
+
+as_published, every bird at the depth of the least covered one
+                                              what  museum_mean  modern_mean  change_museum_to_modern_percent  museum_from_step_before_percent  modern_from_step_before_percent            step_before
+                       + overlapping mates clipped    0.0071764    0.0025731                          -64.145                          -37.448                          -16.073 published (full depth)
++ errors and damage modelled (ATLAS), no mapDamage    0.0028765    0.0030974                           7.6796                          -67.747                           1.5871      gatk (full depth)
+
+        sites depth     period       sample  heterozygosity_paper  published   clipped      gatk  atlas_nomodel  error_model
+neutral_sites  full historical   KIZ_011183               0.01669   0.015798 0.0063168 0.0095463      0.0098198     0.003405
+neutral_sites  full historical   KIZ_016872               0.01528   0.016416 0.0087333  0.013487       0.014052    0.0034013
+neutral_sites  full historical   KIZ_011182               0.00843  0.0089444  0.005212  0.007611      0.0080219    0.0030925
+neutral_sites  full historical   KIZ_016871                 0.008  0.0084022 0.0042867 0.0061326      0.0065418    0.0028919
+neutral_sites  full     modern KIZ_GLGS2214               0.00299  0.0031857 0.0031381 0.0031713      0.0031709    0.0031992
+neutral_sites  full     modern KIZ_GLGS2363               0.00285  0.0030924 0.0030188 0.0030708      0.0030708    0.0031175
+neutral_sites  full     modern KIZ_GLGS1456               0.00308  0.0032215 0.0030692 0.0031111      0.0031107    0.0031156
+neutral_sites  full     modern KIZ_GLGS1457               0.00315  0.0033305 0.0031361 0.0032092      0.0032091    0.0031857
+neutral_sites equal historical   KIZ_011183               0.01669              0.01068                             0.0033421
+neutral_sites equal historical   KIZ_016872               0.01528            0.0091929                              0.003383
+neutral_sites equal historical   KIZ_011182               0.00843             0.005212                             0.0030925
+neutral_sites equal historical   KIZ_016871                 0.008            0.0048588                             0.0028127
+neutral_sites equal     modern KIZ_GLGS2214               0.00299            0.0026815                             0.0033018
+neutral_sites equal     modern KIZ_GLGS2363               0.00285            0.0026137                             0.0032221
+neutral_sites equal     modern KIZ_GLGS1456               0.00308            0.0027922                             0.0032547
+neutral_sites equal     modern KIZ_GLGS1457               0.00315            0.0029335                             0.0032868
+ as_published  full historical   KIZ_011183               0.01669   0.015103 0.0065451 0.0098831       0.010149    0.0031369
+ as_published  full historical   KIZ_016872               0.01528   0.014842 0.0083628  0.012567       0.012998    0.0030583
+ as_published  full historical   KIZ_011182               0.00843  0.0081985 0.0050068 0.0072295      0.0075507    0.0028619
+ as_published  full historical   KIZ_016871                 0.008  0.0077471 0.0042054 0.0059942      0.0063672    0.0026967
+ as_published  full     modern KIZ_GLGS2214               0.00299  0.0030562 0.0030107 0.0030749      0.0030749    0.0031336
+ as_published  full     modern KIZ_GLGS2363               0.00285  0.0029424 0.0028771 0.0029627      0.0029627    0.0030359
+ as_published  full     modern KIZ_GLGS1456               0.00308  0.0030897 0.0029574 0.0030307      0.0030307    0.0030403
+ as_published  full     modern KIZ_GLGS1457               0.00315  0.0031752  0.003015 0.0031278      0.0031278    0.0030945
+ as_published equal historical   KIZ_011183               0.01669             0.010278                             0.0029993
+ as_published equal historical   KIZ_016872               0.01528            0.0087336                              0.003031
+ as_published equal historical   KIZ_011182               0.00843             0.005007                             0.0028619
+ as_published equal historical   KIZ_016871                 0.008            0.0046868                             0.0026138
+ as_published equal     modern KIZ_GLGS2214               0.00299            0.0025002                             0.0031499
+ as_published equal     modern KIZ_GLGS2363               0.00285             0.002434                             0.0030641
+ as_published equal     modern KIZ_GLGS1456               0.00308            0.0026125                             0.0030762
+ as_published equal     modern KIZ_GLGS1457               0.00315            0.0027456                             0.0030995

@@ -1,0 +1,45 @@
+executor: cluster-generic
+cluster-generic-submit-cmd:
+  mkdir -p results/slurm_logs/{rule} &&
+  sbatch
+    --partition=acpu
+    --qos=$(case {resources.time} in *-*) echo cpu-long;; *) echo cpu-normal;; esac)
+    --cpus-per-task={threads}
+    --mem={resources.mem_mb}
+    --time={resources.time}
+    --job-name=smk-{rule}-{wildcards}
+    --output=results/slurm_logs/{rule}/{rule}-{wildcards}-%j.out
+    --error=results/slurm_logs/{rule}/{rule}-{wildcards}-%j.err
+    --parsable
+cluster-generic-status-cmd: status-slurm.sh
+# the script of every job: the jobs keep Snakemake's bookkeeping on their node (see the file)
+jobscript: jobscript.sh
+cluster-generic-cancel-cmd: scancel
+cluster-generic-cancel-nargs: 4000
+# A job that fails (out of memory, out of time, a node going down) is submitted again twice, each time with
+# double the memory and a longer time limit: 12 h, 24 h, then 3 days. A limit given in days sends the job to
+# the long queue (see --qos above; the normal queue stops at 24 h). Memory is 3.74 GB per thread, just under
+# what Alpine allows per CPU: asking for more memory than that makes Slurm add CPUs to the job.
+default-resources:
+  - mem_mb=3740*threads*2**(attempt-1)
+  - 'time="12:00:00" if attempt == 1 else ("23:59:59" if attempt == 2 else "3-00:00:00")'
+  - tmpdir="results/snake-tmp"
+restart-times: 2
+# Snakemake 8 submits at most this many jobs each time it looks for work, and it looks again only when a job
+# ends: with 10, a step of 149 scaffolds was sent 10 at a time over an hour. Keep it as high as `jobs`.
+max-jobs-per-second: 900
+max-status-checks-per-second: 50
+local-cores: 1
+latency-wait: 120
+cores: 2400
+# Alpine lets a user have 1,000 jobs submitted at a time; with all the jobs of a wide step in the queue at once
+# they wait their turn together
+jobs: 900
+keep-going: True
+rerun-incomplete: True
+printshellcmds: True
+use-conda: True
+# The allocation is not given here: sbatch takes it from SBATCH_ACCOUNT, which run_pipeline.sbatch sets to the
+# allocation of the controlling job. The folder of the environments of the rules (--conda-prefix) is given by
+# run_pipeline.sbatch too (HMH_CONDA_ENVS of setup/settings.sh).
+rerun-trigger: mtime

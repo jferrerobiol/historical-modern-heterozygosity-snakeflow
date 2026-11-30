@@ -1,0 +1,13 @@
+The ladder: FST between modern and historical birds after each step (weighted: ratio of the sums over the sites)
+
+neutral_sites, every bird at its own depth
+                                              what  sites_in_both  as_published    hudson
+                                    their pipeline     2.4366e+08      0.068873  0.002364
+                       + overlapping mates clipped     2.4355e+08      0.066314 -0.000378
++ errors and damage modelled (ATLAS), no mapDamage     2.4355e+08       0.06615 -0.000553
+
+as_published, every bird at its own depth
+                                              what  sites_in_both  as_published    hudson
+                                    their pipeline     6.7477e+08      0.069113  0.002621
+                       + overlapping mates clipped      6.678e+08      0.066322 -0.000369
++ errors and damage modelled (ATLAS), no mapDamage     6.6781e+08      0.065991 -0.000723

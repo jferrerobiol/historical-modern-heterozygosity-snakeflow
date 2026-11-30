@@ -1,0 +1,68 @@
+1. SPREAD OF h AMONG THE BIRDS OF A SPECIES (62 species, 588 birds)
+   sd            median museum 0.0009854, modern 0.00029; museum larger in 55/62 species (sign test p = 2.4e-10)
+   cv            median museum 0.09249, modern 0.04374; museum larger in 46/62 species (sign test p = 0.00018)
+   max_over_min  median museum 1.238, modern 1.107; museum larger in 48/62 species (sign test p = 1.7e-05)
+   species whose highest bird is more than 1.25x its lowest: museum 30, modern 15
+   species whose highest bird is more than 1.5x its lowest: museum 14, modern 2
+   species whose highest bird is more than 2x its lowest: museum 2, modern 0
+   species in which a modern bird reaches the lowest museum bird: 1/62
+
+2. h AGAINST TECHNICAL COVARIATES, AMONG BIRDS OF THE SAME SPECIES AND PERIOD
+    period       covariate  birds  r_within_species  p_shuffled  slope_h_per_unit  slope_percent_of_species_mean_per_unit  species_with_negative_r  species    p_sign
+historical     insert_size    294         -0.008036      0.9041         -2.08e-06                               -0.009232                       34       62    0.5258
+historical        coverage    294           -0.2387      0.0015        -0.0001041                                  -1.072                       43       62  0.003156
+historical mapping_quality    294           0.04606      0.5706         0.0001567                                   1.249                       21       62   0.01513
+historical            year    294            0.0606      0.3336         8.545e-05                                  0.7032                       19       46     0.302
+    modern     insert_size    294           -0.4966   9.999e-05        -6.566e-06                                 -0.1174                       52       62 5.714e-08
+    modern        coverage    294           -0.1028      0.1872        -7.621e-06                                 -0.2381                       29       62    0.7035
+    modern mapping_quality    294           -0.2332      0.0362        -0.0003241                                  -4.673                       39       62    0.0559
+    modern            year    294           0.03913      0.5943          5.86e-05                                  0.8359                       10       19         1
+   museum birds, the four together (percent of the species mean per standard deviation of the covariate): insert_size -2.37, coverage -3.79, mapping_quality +1.48, year +0.76; share of the within-species variance of h explained: 0.084
+
+3. MUSEUM MEAN AGAINST MODERN MEAN OF h, ACROSS 62 SPECIES
+   correlation 0.894
+   least squares slope      0.8809  (95% of bootstraps over species: 0.7444 to 0.9995)
+   least squares intercept  0.00529  (95% of bootstraps over species: 0.004424 to 0.006288)
+   major axis slope         0.9849  (95% of bootstraps over species: 0.8894 to 1.079)
+   major axis intercept     0.004628  (95% of bootstraps over species: 0.003963 to 0.00534)
+   museum minus modern: mean 0.004532, sd 0.00116, range 0.002662 to 0.009083; cv 0.256 (cv of modern h across species 0.399)
+   museum over modern:  mean 1.856, range 1.278 to 4.010
+   rank correlation of the difference with modern h: -0.232; of the percent decline with modern h: +0.912
+   residual sd of museum h: line through the origin (slope 1.599) 0.002259; slope 1 plus a constant (0.004532) 0.00116
+
+4. TABLE S3: 62 species read, 62 matched to Table S1
+   species whose Tajima's D rose from museum to modern: 62/62
+   generations between periods implied by their table: median 20.0 (7.1 to 40.3); whole rise of D: median 0.77 (0.33 to 1.38)
+   rank correlations across species:
+      change_D             with percent_decline_h            +0.832  (+0.714 to +0.892)
+      change_D             with difference_h                 +0.442  (+0.198 to +0.648)
+      d_D                  with d_h                          -0.792  (-0.871 to -0.664)
+      d_D                  with d_theta                      -0.591  (-0.766 to -0.360)
+      percent_decline_h    with insert_size_historical       +0.205  (-0.051 to +0.446)
+      difference_h         with insert_size_historical       +0.042  (-0.234 to +0.306)
+      change_D             with insert_size_historical       +0.212  (-0.031 to +0.426)
+      percent_decline_h    with coverage_historical          +0.224  (-0.023 to +0.444)
+      percent_decline_h    with mapping_quality_historical   +0.506  (+0.290 to +0.658)
+      percent_decline_h    with year_historical              +0.001  (-0.231 to +0.219)
+      percent_decline_h    with h_paper_modern               -0.912  (-0.944 to -0.854)
+
+5. MODERN BIRDS: h OF A BIRD AGAINST THE OTHER MODERN BIRDS OF ITS SPECIES, BY FRAGMENT LENGTH
+                            mean  median  count
+insert_minus_species_mean                      
+(-250, -60]                12.60   13.06     14
+(-60, -20]                  3.75    2.50     22
+(-20, -5]                   3.53    1.78     55
+(-5, 5]                     0.21    0.14     78
+(5, 20]                    -1.54   -1.21     75
+(20, 100]                  -6.10   -5.29     50
+   modern birds with fragments under 230 bp: 13; above the other modern birds of their species: 11 (sign test p = 0.022); mean +13.5%
+   species whose modern birds come from both data sources: 23; within-species correlation of h with fragment length among the birds of 'This study': -0.748; within-species correlation of h with fragment length among the birds of 'ref. 52': -0.314
+
+6. EFFECTIVE POPULATION SIZE NEEDED FOR THE REPORTED LOSS OF h BY DRIFT
+   median 19.3, range 4.5 to 46.6; species needing fewer than 25: 40/62
+                          species  percent_decline_h  generations  Ne_needed
+         Chelidorhynx hypoxanthus               75.1         11.8        4.5
+   Trochalopteron erythrocephalum               49.8          7.1        5.4
+            Trochalopteron affine               60.3          9.5        5.4
+       Trochalopteron subunicolor               63.3         17.2        8.8
+        Phoenicurus leucocephalus               48.5         11.4        8.8

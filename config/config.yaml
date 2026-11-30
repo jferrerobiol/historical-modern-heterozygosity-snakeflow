@@ -1,0 +1,97 @@
+# One config per species. Paths are relative to the repository root.
+# This example is the config of the yellow-bellied fantail (Chelidorhynx hypoxanthus, CHHY) of Liu et al. 2026.
+species: CHHY
+
+# units file: one row per pair of read files of a bird (sample, unit, library, flowcell, platform, lane,
+# sample_id, barcode, fq1, fq2, kb1, kb2)
+units: config/CHHY.units.tsv
+# one row per bird: sample, population, latitude, longitude, period
+samples: config/CHHY.samples.tsv
+# prefix added to every fastq path of the units file ("" if the paths are already complete)
+data_parent_dir: ""
+
+genome:
+  # Z, W and any other sex-linked sequence, named as in resources/genome.fasta
+  sex_chromosomes: ["PseudochrZ", "PseudochrW"]
+  # names of the assembled chromosomes (regular expression), as opposed to unplaced scaffolds. In the
+  # assemblies of Liu et al.: Pseudochr1 ... Pseudochr29, 1A, 4A, Z and W; not the unlocalised pieces
+  # (Pseudopat_random_..., Pseudo29_unloc) nor the packed unplaced contigs (Unplaced_...)
+  chromosome_regex: "^Pseudochr[0-9]+A?$|^Pseudochr[ZW]$"
+  # sequences that match the expression but are not nuclear chromosomes (the mitochondrion, for instance)
+  not_chromosomes: []
+
+# bwa-mem2 and ATLAS come from the environments of the rules (bwa-mem2 2.2.1, its AVX2 build, which runs on
+# every node type; ATLAS 2.0.5). To use a copy installed elsewhere, give its full path here
+tools:
+  bwa_mem2: ""
+  atlas: ""
+
+# Ultraconserved elements (workflow/rules/uce.smk): the regions where the ladder estimates the sequencing
+# errors and the post-mortem damage of each bird with ATLAS (step error_model)
+recalibration:
+  # probes of the ultraconserved elements (tetrapod 5k set of Faircloth et al. 2012, Syst. Biol. 61:717;
+  # github.com/faircloth-lab/uce-probe-sets, V1/uce-5k-probe-set). The file is not part of this repository:
+  # the workflow fetches it from there the first time (rule uce_probes) and checks its md5
+  uce_probes: resources/uce/uce-5k-probes.fasta
+  uce_probes_url: https://raw.githubusercontent.com/faircloth-lab/uce-probe-sets/master/V1/uce-5k-probe-set/uce-5k-probes.fasta
+  uce_probes_md5: bc0e103adf6b75cc75264d34580896d4
+  # a probe marks an element when it maps to one place with at least this mapping quality
+  probe_min_mapping_quality: 20
+  # bases added on each side of the stretch covered by the probes
+  flank: 100
+
+# Replication of Liu et al. 2026 (workflow/rules/replication.smk): their commands, options and program
+# versions, from the scripts of doi 10.57760/sciencedb.32463 and their supplement. Target: replication
+replication:
+  # value of the period column of the samples table for the museum birds: only they go through mapDamage
+  historical: historical
+  # birds whose reads were first made for the genome assembly (asterisk in their Table S1; column
+  # downsampled_in_paper of the samples table): their script keeps 30% of the reads, seqtk sample -s100 <fastq> 0.3
+  downsample_seed: 100
+  downsample_fraction: 0.3
+  # bbduk.sh, after clumpify.sh ... dedupe
+  bbduk: "qtrim=rl trimq=20 minlen=50 ecco=t maxns=5 trimpolya=10 trimpolyg=10 trimpolyc=10"
+  # ANGSD, for a bird and for the birds of a period (which also get -minInd <number of birds>)
+  angsd: "-GL 1 -doSaf 1 -remove_bads 1 -only_proper_pairs 1 -minMapQ 30 -minQ 20"
+  # sites ANGSD works on; one set of results for each value listed:
+  #   neutral_sites   only the sites with GERP < 0 (ANGSD is given their list, -sites)
+  #   as_published    their script: the reads that overlap a neutral site and no list of sites, so every
+  #                   site those reads cover is used, neutral or not
+  sites: [neutral_sites, as_published]
+  # windows of thetaStat (their script; their text says windows that do not overlap)
+  theta_window: 50000
+  theta_step: 20000
+  # ANGSD is built from source: this version is not on bioconda. htslib 1.9 is the release of the time
+  angsd_version: "0.928"
+  htslib_version: "1.9"
+
+# The ladder (workflow/rules/ladder.smk): from their pipeline to one that deals with overlapping mates,
+# sequencing errors and post-mortem damage, one change at a time, the heterozygosity of every bird estimated
+# the same way after each step. Steps: clipped, gatk, atlas_nomodel (a check), error_model. Target: ladder
+ladder:
+  # steps also run with every bird brought down to the depth of the least covered one (depth counted after
+  # clipping, on the bases the analyses use)
+  equal_depth_steps: [clipped, error_model]
+  # FST between the two periods, with the commands of their script: after which steps (published, clipped,
+  # gatk, atlas_nomodel, error_model), how many sites realSFS takes at a time for the joint spectrum (memory
+  # grows with it), and whether FST is also computed for the steps at equal depth
+  fst_steps: [published, clipped, error_model]
+  fst_block_sites: 20000000
+  fst_equal_depth: false
+
+# Neutral sites of Liu et al. 2026 (workflow/rules/neutral.smk): GERP scores of the zebra finch carried over
+# to the reference. Target: neutral_sites
+neutral:
+  # zebra finch assembly bTaeGut1_v1.p as Ensembl names its sequences, soft-masked (317 MB), and the GERP
+  # scores of Ensembl's alignment of 27 sauropsids on it (2.5 GB). The paper names the file of the scores but
+  # not the Ensembl release, nor whether the genome was masked; from release 107 on the file of the scores has the
+  # same date and size
+  zebra_finch_fasta_url: "https://ftp.ensembl.org/pub/release-113/fasta/taeniopygia_guttata/dna/Taeniopygia_guttata.bTaeGut1_v1.p.dna_sm.toplevel.fa.gz"
+  gerp_bigwig_url: "https://ftp.ensembl.org/pub/release-113/compara/conservation_scores/27_sauropsids.gerp_conservation_score/gerp_conservation_scores.taeniopygia_guttata.bTaeGut1_v1.p.bw"
+  # the zebra finch genome goes to lastz in this many jobs
+  parts: 30
+  lastz: "--ambiguous=iupac --notransition --step=20 --nogapped --format=axt"
+  # the scores go to liftOver in pieces of this many lines (only the speed depends on it)
+  lift_lines: 250000
+  # a site is neutral when its score is below
+  neutral_below: 0

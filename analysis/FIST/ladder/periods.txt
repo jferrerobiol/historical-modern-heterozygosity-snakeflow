@@ -1,0 +1,27 @@
+The ladder: Watterson's theta, pi (per site) and Tajima's D (mean of the windows) of each period after each step
+
+neutral_sites, every bird at its own depth
+                                              what  theta_w_per_site_museum  theta_w_per_site_modern  pi_per_site_museum  pi_per_site_modern  tajimas_d_mean_museum  tajimas_d_mean_modern  theta_w_per_site_change_percent  pi_per_site_change_percent  tajimas_d_change
+                                    their pipeline                 0.022297                 0.016025            0.017281            0.013646                -1.1234               -0.70756                          -28.127                      -21.03           0.41583
+                       + overlapping mates clipped                 0.016352                 0.015048             0.01386            0.013084               -0.74806               -0.59691                          -7.9692                     -5.5977           0.15115
+            + GATK likelihood in place of SAMtools                 0.018389                 0.015409            0.015083            0.013319               -0.89595               -0.63195                          -16.206                     -11.696             0.264
+        check: ATLAS, no error model, no mapDamage                 0.018631                 0.015283            0.015189            0.013162               -0.92034               -0.64734                           -17.97                     -13.349             0.273
++ errors and damage modelled (ATLAS), no mapDamage                 0.014904                  0.01508            0.012914            0.013034               -0.63249               -0.62513                           1.1799                     0.92822          0.007359
+
+neutral_sites, every bird at the depth of the least covered one
+                                              what  theta_w_per_site_museum  theta_w_per_site_modern  pi_per_site_museum  pi_per_site_modern  tajimas_d_mean_museum  tajimas_d_mean_modern  theta_w_per_site_change_percent  pi_per_site_change_percent  tajimas_d_change
+                       + overlapping mates clipped                 0.016744                 0.014871            0.014079            0.012967                 -0.788               -0.60091                          -11.187                      -7.896           0.18709
++ errors and damage modelled (ATLAS), no mapDamage                 0.014845                 0.015227            0.012884            0.013144                -0.6326               -0.64946                           2.5711                      2.0201         -0.016855
+
+as_published, every bird at its own depth
+                                              what  theta_w_per_site_museum  theta_w_per_site_modern  pi_per_site_museum  pi_per_site_modern  tajimas_d_mean_museum  tajimas_d_mean_modern  theta_w_per_site_change_percent  pi_per_site_change_percent  tajimas_d_change
+                                    their pipeline                 0.021001                 0.014983            0.016277            0.012863                 -1.132               -0.67951                          -28.657                     -20.977           0.45254
+                       + overlapping mates clipped                 0.015404                 0.014153            0.013053            0.012377               -0.76071               -0.58154                          -8.1251                     -5.1794           0.17917
+            + GATK likelihood in place of SAMtools                 0.017459                 0.014576            0.014277             0.01265               -0.91871               -0.62548                          -16.513                     -11.397           0.29322
+        check: ATLAS, no error model, no mapDamage                  0.01768                 0.014471            0.014377            0.012516               -0.94081               -0.64007                          -18.151                     -12.949           0.30074
++ errors and damage modelled (ATLAS), no mapDamage                 0.013855                 0.014232            0.012059            0.012367               -0.62329               -0.61203                           2.7203                      2.5529          0.011262
+
+as_published, every bird at the depth of the least covered one
+                                              what  theta_w_per_site_museum  theta_w_per_site_modern  pi_per_site_museum  pi_per_site_modern  tajimas_d_mean_museum  tajimas_d_mean_modern  theta_w_per_site_change_percent  pi_per_site_change_percent  tajimas_d_change
+                       + overlapping mates clipped                  0.01569                 0.013827            0.013191            0.012132                -0.7982               -0.58244                          -11.872                     -8.0333           0.21577
++ errors and damage modelled (ATLAS), no mapDamage                 0.013746                 0.014185            0.011982            0.012316               -0.62306               -0.63248                           3.1921                      2.7927        -0.0094224

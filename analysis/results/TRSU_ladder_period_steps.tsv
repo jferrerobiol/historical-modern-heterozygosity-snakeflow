@@ -1,0 +1,15 @@
+sites	depth	step	what	theta_w_per_site_museum	theta_w_per_site_modern	pi_per_site_museum	pi_per_site_modern	tajimas_d_mean_museum	tajimas_d_mean_modern	theta_w_per_site_change_percent	pi_per_site_change_percent	tajimas_d_change
+neutral_sites	full	published	their pipeline	0.0173122	0.00498277	0.0117138	0.00454448	-1.6106	-0.47551	-71.2182	-61.2041	1.13509
+neutral_sites	full	clipped	+ overlapping mates clipped	0.00682253	0.00456527	0.00572789	0.0043053	-0.823379	-0.312081	-33.0854	-24.8363	0.511298
+neutral_sites	full	gatk	+ GATK likelihood in place of SAMtools	0.0110307	0.00466513	0.00818802	0.00436877	-1.29037	-0.348911	-57.7078	-46.6444	0.941463
+neutral_sites	full	atlas_nomodel	check: ATLAS, no error model, no mapDamage	0.0119997	0.00465725	0.00879774	0.0043554	-1.3338	-0.355371	-61.1886	-50.4941	0.97843
+neutral_sites	full	error_model	+ errors and damage modelled (ATLAS), no mapDamage	0.0043874	0.00455602	0.00423818	0.00429339	-0.198135	-0.315734	3.84329	1.30267	-0.117599
+neutral_sites	equal	clipped	+ overlapping mates clipped	0.00793223	0.00444551	0.00636255	0.00422591	-1.00022	-0.279605	-43.9563	-33.5814	0.720619
+neutral_sites	equal	error_model	+ errors and damage modelled (ATLAS), no mapDamage	0.00437001	0.00460367	0.00422006	0.00431492	-0.201096	-0.347213	5.34668	2.24774	-0.146117
+as_published	full	published	their pipeline	0.016039	0.00471835	0.0108698	0.0043299	-1.61487	-0.452743	-70.582	-60.1657	1.16213
+as_published	full	clipped	+ overlapping mates clipped	0.00641032	0.00433186	0.00537859	0.00410592	-0.835452	-0.293098	-32.4237	-23.6618	0.542355
+as_published	full	gatk	+ GATK likelihood in place of SAMtools	0.0103435	0.00446096	0.00767304	0.00418857	-1.304	-0.343087	-56.8718	-45.4118	0.96091
+as_published	full	atlas_nomodel	check: ATLAS, no error model, no mapDamage	0.0111433	0.00445557	0.00817583	0.00417726	-1.34218	-0.350107	-60.0158	-48.9072	0.992068
+as_published	full	error_model	+ errors and damage modelled (ATLAS), no mapDamage	0.00405732	0.00433561	0.00394003	0.00410354	-0.175346	-0.300337	6.85893	4.14992	-0.124991
+as_published	equal	clipped	+ overlapping mates clipped	0.00734586	0.00413849	0.00590383	0.00395667	-1.00277	-0.255377	-43.6622	-32.9812	0.747397
+as_published	equal	error_model	+ errors and damage modelled (ATLAS), no mapDamage	0.00401896	0.00429266	0.00390312	0.00404432	-0.176235	-0.326622	6.81021	3.61762	-0.150387

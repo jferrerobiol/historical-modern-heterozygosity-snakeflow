@@ -1,0 +1,45 @@
+Replication of Liu et al. 2026
+
+reference (the sequences the reads are mapped to): 1,001,779,572 bp
+zebra finch sites with a GERP score: 805,266,899
+of them carried over to the reference by liftOver: 496,901,378 (61.7%)
+sites of the reference with a score: 490,988,876 bp (49.0% of the reference)
+  (the difference with the line above: sites of the reference reached from more than one zebra finch site)
+neutral sites (score < 0): 241,022,963 bp in 96,858,562 intervals
+  24.1% of the reference, 49.1% of the sites with a score
+Liu et al. 2026: GERP < 0 'classified ~64% of the genomic landscape as putatively neutral across all species'
+
+        sites       sample     period  heterozygosity  heterozygosity_paper  sites_used  coverage_qualimap  coverage_pileup  coverage_paper  insert_size  insert_size_paper  mapping_quality  duplicates  percent_from_paper
+neutral_sites   KIZ_011183 historical        0.015798               0.01669   237893983             19.576           19.693          19.699           84                 83           56.876     0.11238             -5.3421
+neutral_sites   KIZ_016872 historical        0.016416               0.01528   234587542              10.91           10.958          10.965           77                 77           56.665    0.086351               7.432
+neutral_sites   KIZ_011182 historical       0.0089444               0.00843   232585296             11.008           11.231          11.233          119                120           56.831     0.19566              6.1024
+neutral_sites   KIZ_016871 historical       0.0084022                 0.008   235790889             21.712           22.767          22.746           82                 84           55.148     0.44746              5.0273
+neutral_sites KIZ_GLGS2214     modern       0.0031857               0.00299   238158558             18.289           18.473          18.472          331                331           57.357    0.068772              6.5465
+neutral_sites KIZ_GLGS2363     modern       0.0030924               0.00285   238025493             14.724           14.851           14.85          332                332            57.44    0.058893              8.5069
+neutral_sites KIZ_GLGS1456     modern       0.0032215               0.00308   238301084             20.054           20.268          20.267          288                288           57.291    0.084106              4.5944
+neutral_sites KIZ_GLGS1457     modern       0.0033305               0.00315   238153256             15.887           16.073          16.073          308                308           57.194    0.087621              5.7313
+ as_published   KIZ_011183 historical        0.015103               0.01669   682763613             19.576           19.693          19.699           84                 83           56.876     0.11238             -9.5097
+ as_published   KIZ_016872 historical        0.014842               0.01528   656262902              10.91           10.958          10.965           77                 77           56.665    0.086351             -2.8636
+ as_published   KIZ_011182 historical       0.0081985               0.00843   688457608             11.008           11.231          11.233          119                120           56.831     0.19566             -2.7456
+ as_published   KIZ_016871 historical       0.0077471                 0.008   669059252             21.712           22.767          22.746           82                 84           55.148     0.44746              -3.161
+ as_published KIZ_GLGS2214     modern       0.0030562               0.00299   732685392             18.289           18.473          18.472          331                331           57.357    0.068772              2.2135
+ as_published KIZ_GLGS2363     modern       0.0029424               0.00285   730342751             14.724           14.851           14.85          332                332            57.44    0.058893              3.2422
+ as_published KIZ_GLGS1456     modern       0.0030897               0.00308   734184171             20.054           20.268          20.267          288                288           57.291    0.084106             0.31485
+ as_published KIZ_GLGS1457     modern       0.0031752               0.00315   731771873             15.887           16.073          16.073          308                308           57.194    0.087621             0.79877
+
+        sites     period  birds  heterozygosity_mean  heterozygosity_paper_mean  windows  sites_in_windows_mean  theta_w_per_site  theta_w_per_window_mean  tajimas_d_mean  tajimas_d_median
+neutral_sites historical      4              0.01239                     0.0121    49434                  11461          0.016613                   190.39         -1.5353           -1.5344
+neutral_sites     modern      4            0.0032076                  0.0030175    49442                  11993         0.0034223                   41.042        -0.37942          -0.41267
+ as_published historical      4             0.011473                     0.0121    49435                  31208          0.015476                   482.97         -1.5416           -1.5349
+ as_published     modern      4            0.0030659                  0.0030175    49448                  36368         0.0032641                   118.71         -0.3387          -0.36866
+
+neutral_sites
+  change of heterozygosity, here: -74.1%
+  change of heterozygosity, their Table S1: -75.1%
+  change of Watterson's theta, here: -79.4%
+  change of Tajima's D, here: +1.156
+as_published
+  change of heterozygosity, here: -73.3%
+  change of heterozygosity, their Table S1: -75.1%
+  change of Watterson's theta, here: -78.9%
+  change of Tajima's D, here: +1.203

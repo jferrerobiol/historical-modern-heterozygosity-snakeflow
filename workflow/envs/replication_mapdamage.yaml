@@ -1,0 +1,8 @@
+# pysam is named because, left to itself, conda takes pysam 0.12, which asks for an OpenSSL library that the
+# environment does not have, and mapDamage then stops when it starts
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - mapdamage2=2.2.1
+  - pysam>=0.19

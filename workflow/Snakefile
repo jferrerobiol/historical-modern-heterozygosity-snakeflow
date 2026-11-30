@@ -1,0 +1,61 @@
+# Reanalysis of Liu et al. 2026 (Science 394:525) for one species sampled at two periods (historical specimens
+# and modern tissue): their pipeline done again (replication), then changed one step at a time (ladder).
+# Run from the repository root:
+#   snakemake replication ladder --profile workflow/profiles/alpine --configfile config/<code>.config.yaml
+
+include: "rules/common.smk"
+include: "rules/ref.smk"
+# regions of the ultraconserved elements, where the ladder estimates errors and damage
+include: "rules/uce.smk"
+# Liu et al. 2026 done again their way
+include: "rules/replication.smk"
+include: "rules/neutral.smk"
+# from their pipeline to one that models errors and damage, one change at a time
+include: "rules/ladder.smk"
+
+
+localrules: all, uce_probes,
+    replication, neutral_sites, replication_tools, rep_tables, ladder, lad_depth_table, lad_table, lad_periods_table, ladder_fst, lad_fst_table
+
+
+# without a target: the replication and the ladder
+rule all:
+    input:
+        "results/replication/heterozygosity.tsv",
+        "results/ladder/heterozygosity.tsv",
+        "results/ladder/periods.tsv",
+        "results/ladder/fst.tsv",
+
+
+# snakemake replication ...: heterozygosity of every bird, and theta and Tajima's D of each period, as in Liu et al. 2026
+rule replication:
+    input:
+        "results/replication/heterozygosity.tsv",
+
+
+# snakemake ladder ...: heterozygosity of every bird, theta, pi and Tajima's D of each period, and FST between
+# the periods, after each change made to their pipeline
+rule ladder:
+    input:
+        "results/ladder/heterozygosity.tsv",
+        "results/ladder/periods.tsv",
+        "results/ladder/fst.tsv",
+
+
+# snakemake ladder_fst ...: only FST between the two periods after each step. For a species whose ladder is
+# already finished: the likelihoods of the periods are made again, the tables of the ladder are left as they are
+rule ladder_fst:
+    input:
+        "results/ladder/fst.tsv",
+
+
+# snakemake neutral_sites ...: only the sites with GERP < 0
+rule neutral_sites:
+    input:
+        "results/neutral/neutral_summary.txt",
+
+
+# snakemake replication_tools ...: ANGSD built, which also makes Snakemake create that environment
+rule replication_tools:
+    input:
+        f"{REP_ANGSD}/angsd",

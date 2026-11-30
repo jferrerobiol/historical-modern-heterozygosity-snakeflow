@@ -1,0 +1,14 @@
+# to build ANGSD from source and to run it
+channels:
+  - conda-forge
+dependencies:
+  - gcc_linux-64=9
+  - gxx_linux-64=9
+  - make
+  - zlib
+  - bzip2
+  - xz
+  - libcurl
+  - openssl
+  - curl
+  - tar

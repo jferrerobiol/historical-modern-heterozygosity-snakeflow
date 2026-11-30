@@ -1,0 +1,13 @@
+sites	depth	step	what	estimator	sites_in_both	fst_unweighted	fst_weighted
+neutral_sites	full	published	their pipeline	as_published	2.63892e+08	0.0528	0.059588
+neutral_sites	full	published	their pipeline	hudson	2.63892e+08	0.000178	0.007343
+neutral_sites	full	clipped	+ overlapping mates clipped	as_published	2.63714e+08	0.053543	0.060648
+neutral_sites	full	clipped	+ overlapping mates clipped	hudson	2.63714e+08	0.000962	0.008462
+neutral_sites	full	error_model	+ errors and damage modelled (ATLAS), no mapDamage	as_published	2.63719e+08	0.054166	0.061385
+neutral_sites	full	error_model	+ errors and damage modelled (ATLAS), no mapDamage	hudson	2.63719e+08	0.00162	0.00924
+as_published	full	published	their pipeline	as_published	6.85842e+08	0.052817	0.059896
+as_published	full	published	their pipeline	hudson	6.85842e+08	0.000196	0.007668
+as_published	full	clipped	+ overlapping mates clipped	as_published	6.76395e+08	0.053702	0.060971
+as_published	full	clipped	+ overlapping mates clipped	hudson	6.76395e+08	0.001129	0.008803
+as_published	full	error_model	+ errors and damage modelled (ATLAS), no mapDamage	as_published	6.76411e+08	0.054497	0.06165
+as_published	full	error_model	+ errors and damage modelled (ATLAS), no mapDamage	hudson	6.76411e+08	0.001969	0.00952

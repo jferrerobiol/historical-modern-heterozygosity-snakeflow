@@ -1,0 +1,6 @@
+# realSFS that reads the site allele frequency likelihoods ATLAS writes (format safv4)
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - angsd=0.940

@@ -1,0 +1,15 @@
+sites	depth	step	what	museum_birds	modern_birds	museum_mean	modern_mean	museum_min	museum_max	change_museum_to_modern_percent	museum_from_step_before_percent	modern_from_step_before_percent	step_before
+neutral_sites	full	published	their pipeline	5	5	0.0121981	0.00461861	0.00857208	0.0154044	-62.1367			
+neutral_sites	full	clipped	+ overlapping mates clipped	5	5	0.00719294	0.00430943	0.00529939	0.0110731	-40.088	-41.0325	-6.69424	published
+neutral_sites	equal	clipped	+ overlapping mates clipped	5	5	0.00792386	0.00412816	0.00626696	0.0110731	-47.9021	-35.0404	-10.619	published (full depth)
+neutral_sites	full	gatk	+ GATK likelihood in place of SAMtools	5	5	0.00995861	0.00443172	0.00630398	0.0157717	-55.4986	38.4499	2.83771	clipped
+neutral_sites	full	atlas_nomodel	check: ATLAS, no error model, no mapDamage	5	5	0.0105947	0.00443147	0.00653174	0.0170062	-58.1728	6.38743	-0.00574659	gatk
+neutral_sites	full	error_model	+ errors and damage modelled (ATLAS), no mapDamage	5	5	0.00436767	0.00431778	0.00410252	0.0046504	-1.14231	-56.1418	-2.57115	gatk
+neutral_sites	equal	error_model	+ errors and damage modelled (ATLAS), no mapDamage	5	5	0.00431549	0.00431885	0.00404203	0.00458315	0.0778986	-56.6657	-2.54684	gatk (full depth)
+as_published	full	published	their pipeline	5	5	0.0113054	0.00438325	0.00810376	0.0140934	-61.2287			
+as_published	full	clipped	+ overlapping mates clipped	5	5	0.00688293	0.00409993	0.00510045	0.0102651	-40.4333	-39.1181	-6.46363	published
+as_published	equal	clipped	+ overlapping mates clipped	5	5	0.00749628	0.00386464	0.00589044	0.0102644	-48.4459	-33.6929	-11.8316	published (full depth)
+as_published	full	gatk	+ GATK likelihood in place of SAMtools	5	5	0.00948483	0.0042705	0.00614778	0.0144972	-54.9755	37.8022	4.1602	clipped
+as_published	full	atlas_nomodel	check: ATLAS, no error model, no mapDamage	5	5	0.0100204	0.00427046	0.00636058	0.0155481	-57.3823	5.64657	-0.000804892	gatk
+as_published	full	error_model	+ errors and damage modelled (ATLAS), no mapDamage	5	5	0.00405754	0.00412775	0.00384647	0.00434945	1.73031	-57.2207	-3.34259	gatk
+as_published	equal	error_model	+ errors and damage modelled (ATLAS), no mapDamage	5	5	0.00398928	0.00406417	0.0037529	0.00423674	1.87723	-57.9404	-4.83155	gatk (full depth)

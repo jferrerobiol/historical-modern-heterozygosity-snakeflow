@@ -1,0 +1,17 @@
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - lastz=1.04.52
+  - ucsc-axtchain=482
+  - ucsc-chainmergesort=482
+  - ucsc-chainswap=482
+  - ucsc-chainnet=482
+  - ucsc-netchainsubset=482
+  - ucsc-liftover=482
+  - ucsc-bigwigtobedgraph=482
+  - ucsc-bigwiginfo=482
+  - bedtools=2.31.1
+  - htslib=1.21
+  - curl
+  - python=3.12

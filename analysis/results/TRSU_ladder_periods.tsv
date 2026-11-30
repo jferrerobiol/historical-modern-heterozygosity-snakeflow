@@ -1,0 +1,29 @@
+sites	depth	step	what	period	windows	sites_in_windows_mean	theta_w_per_site	pi_per_site	tajimas_d_mean	tajimas_d_median
+neutral_sites	full	published	their pipeline	museum	50642	13039.1	0.0173122	0.0117138	-1.6106	-1.62119
+neutral_sites	full	published	their pipeline	modern	50652	13522.2	0.00498277	0.00454448	-0.47551	-0.447989
+neutral_sites	full	clipped	+ overlapping mates clipped	museum	50642	13030.2	0.00682253	0.00572789	-0.823379	-0.804833
+neutral_sites	full	clipped	+ overlapping mates clipped	modern	50652	13521.9	0.00456527	0.0043053	-0.312081	-0.288096
+neutral_sites	full	gatk	+ GATK likelihood in place of SAMtools	museum	50642	13030.2	0.0110307	0.00818802	-1.29037	-1.29196
+neutral_sites	full	gatk	+ GATK likelihood in place of SAMtools	modern	50652	13521.9	0.00466513	0.00436877	-0.348911	-0.324801
+neutral_sites	full	atlas_nomodel	check: ATLAS, no error model, no mapDamage	museum	50642	13030.8	0.0119997	0.00879774	-1.3338	-1.33791
+neutral_sites	full	atlas_nomodel	check: ATLAS, no error model, no mapDamage	modern	50652	13521.3	0.00465725	0.0043554	-0.355371	-0.331603
+neutral_sites	full	error_model	+ errors and damage modelled (ATLAS), no mapDamage	museum	50642	13030.9	0.0043874	0.00423818	-0.198135	-0.169834
+neutral_sites	full	error_model	+ errors and damage modelled (ATLAS), no mapDamage	modern	50652	13521.3	0.00455602	0.00429339	-0.315734	-0.29199
+neutral_sites	equal	clipped	+ overlapping mates clipped	museum	50631	12664.2	0.00793223	0.00636255	-1.00022	-0.988242
+neutral_sites	equal	clipped	+ overlapping mates clipped	modern	50625	13098.6	0.00444551	0.00422591	-0.279605	-0.24726
+neutral_sites	equal	error_model	+ errors and damage modelled (ATLAS), no mapDamage	museum	50631	12665.3	0.00437001	0.00422006	-0.201096	-0.169059
+neutral_sites	equal	error_model	+ errors and damage modelled (ATLAS), no mapDamage	modern	50625	13098.4	0.00460367	0.00431492	-0.347213	-0.314162
+as_published	full	published	their pipeline	museum	50644	33923.1	0.016039	0.0108698	-1.61487	-1.61854
+as_published	full	published	their pipeline	modern	50657	37277.3	0.00471835	0.0043299	-0.452743	-0.41414
+as_published	full	clipped	+ overlapping mates clipped	museum	50644	33456.2	0.00641032	0.00537859	-0.835452	-0.810328
+as_published	full	clipped	+ overlapping mates clipped	modern	50657	37112.6	0.00433186	0.00410592	-0.293098	-0.258407
+as_published	full	gatk	+ GATK likelihood in place of SAMtools	museum	50644	33456.2	0.0103435	0.00767304	-1.304	-1.29935
+as_published	full	gatk	+ GATK likelihood in place of SAMtools	modern	50657	37112.6	0.00446096	0.00418857	-0.343087	-0.307666
+as_published	full	atlas_nomodel	check: ATLAS, no error model, no mapDamage	museum	50644	33457.8	0.0111433	0.00817583	-1.34218	-1.34045
+as_published	full	atlas_nomodel	check: ATLAS, no error model, no mapDamage	modern	50657	37111.2	0.00445557	0.00417726	-0.350107	-0.315144
+as_published	full	error_model	+ errors and damage modelled (ATLAS), no mapDamage	museum	50644	33458	0.00405732	0.00394003	-0.175346	-0.142886
+as_published	full	error_model	+ errors and damage modelled (ATLAS), no mapDamage	modern	50657	37111.2	0.00433561	0.00410354	-0.300337	-0.266654
+as_published	equal	clipped	+ overlapping mates clipped	museum	50633	32216.1	0.00734586	0.00590383	-1.00277	-0.984072
+as_published	equal	clipped	+ overlapping mates clipped	modern	50628	34654.8	0.00413849	0.00395667	-0.255377	-0.214616
+as_published	equal	error_model	+ errors and damage modelled (ATLAS), no mapDamage	museum	50633	32218.9	0.00401896	0.00390312	-0.176235	-0.139484
+as_published	equal	error_model	+ errors and damage modelled (ATLAS), no mapDamage	modern	50628	34654.3	0.00429266	0.00404432	-0.326622	-0.284863

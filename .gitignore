@@ -1,0 +1,22 @@
+/results
+/data
+resources/genome*
+.snakemake/
+snake.*.out
+snake.*.err
+.DS_Store
+# species tables and configs are written by the setup script of the analysis
+config/*.units.tsv
+config/*.samples.tsv
+config/*.config.yaml
+# programs built by the workflow
+resources/soft/
+# account and folders of whoever runs it (copy of setup/settings.example.sh)
+setup/settings.sh
+# files of others, not kept here: the probes of the ultraconserved elements (fetched by the workflow) and
+# Table S1 of Liu et al. 2026 (made from their supplement with analysis/00_parse_tableS1.py)
+resources/uce/
+Liu2026_tableS1.tsv
+science.aef3063_sm.pdf
+# figure written by analysis/response/R_scripts/fig1_reanalysis_and_published_tables.R
+analysis/response/figs/

@@ -1,0 +1,14 @@
+# conda env create -f setup/environment.yaml
+# Snakemake as used for the fantail (8.24), and the few programs the scripts of setup/ call themselves.
+name: hmh
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - snakemake=8.24.0
+  - snakemake-executor-plugin-cluster-generic
+  - samtools=1.21
+  - lftp
+  - pandas
+  - curl
+  - unzip

@@ -1,0 +1,5 @@
+sites	period	birds	heterozygosity_mean	heterozygosity_paper_mean	windows	sites_in_windows_mean	theta_w_per_site	theta_w_per_window_mean	tajimas_d_mean	tajimas_d_median
+neutral_sites	historical	5	0.0121981	0.011754	50642	13039.1	0.0173122	225.736	-1.6106	-1.62119
+neutral_sites	modern	5	0.00461861	0.00431	50652	13522.2	0.00498277	67.3781	-0.47551	-0.447989
+as_published	historical	5	0.0113054	0.011754	50644	33923.1	0.016039	544.092	-1.61487	-1.61854
+as_published	modern	5	0.00438325	0.00431	50657	37277.3	0.00471835	175.887	-0.452743	-0.41414

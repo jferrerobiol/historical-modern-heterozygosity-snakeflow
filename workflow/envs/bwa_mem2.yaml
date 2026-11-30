@@ -1,0 +1,7 @@
+# bwa-mem2 with its builds for each kind of processor (the rules call the AVX2 one), and samtools
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - bwa-mem2=2.2.1
+  - samtools=1.21
