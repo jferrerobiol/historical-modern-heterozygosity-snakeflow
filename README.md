@@ -25,6 +25,7 @@ Settings are in `config/config.yaml` and the rules in `workflow/rules/`.
 
 ## Figure
 
+The figure and its legend are in [`figure/`](figure/).
 `analysis/` holds the tables of the six species we ran and the scripts of the figure. Table S1 of Liu et al.
 is not kept here; make it from the supplement of the paper, then draw the figure:
 
